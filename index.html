@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Ayoub | Market</title>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function () {
+    emailjs.init("PlsdnBsESE_-zn9HS");
+  })();
+</script>
+<button id="goInvoiceBtn" onclick="goToInvoice()">
+  الذهاب للفاتورة
+</button>
+
+<body>
+
+  <section class="hero">
+    <img src="logo.png" alt="" width="500">
+    <h1>نوفر أحدث الأجهزة والمستلزمات الطبية</h1>
+    <button class="btn" onclick="document.getElementById('products').scrollIntoView()">احجز طلبيتك</button>
+  </section>
+
+  <section class="products" id="products">
+    <h2>المنتجات</h2>
+    <input type="search" class="search" placeholder="ابحث عن منتج">
+    <br>
+    <br>
+    <div class="cards" id="productsContainer"></div>
+  </section>
+
+  <section class="order" id="order">
+    <h2>تأكيد الطلبية</h2>
+    <div class="order-list" id="orderList">الفاتورة<div id="total">الإجمالي: 0 ج</div>
+      <hr>
+    </div>
+
+    <br>
+    <br>
+    <form id="orderForm" target="hidden_iframe"
+      action="https://script.google.com/macros/s/AKfycby_RmEoHO6REHtZGbTkB6BEBt76CY-HsXlI6cc9N9P54lCZVNAUc0k0oglXFwc5mUUtcA/exec"
+      method="POST">
+      <input type="text" id="name" name="name" placeholder="الاسم" required>
+      <input type="text" id="phone" name="phone" placeholder="رقم الهاتف" required>
+      <input type="text" id="address" name="address" placeholder="العنوان" required>
+      <input type="text" id="store" name="store" placeholder="اسم الصيدلية أو المتجر" required>
+
+
+
+      <label>طريقة الدفع</label>
+      <select id="paymentMethod" required onchange="handlePaymentChange()">
+        <option value="">اختر طريقة الدفع</option>
+        <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+        <option value="فودافون كاش">فودافون كاش</option>
+      </select>
+
+      <div id="vodafoneBox" style="display:none; margin-top:10px">
+        <p style="font-weight:bold;color:#0d6efd">
+          رقم التحويل: 01015567702
+        </p>
+
+        <label style="display:flex;gap:8px;align-items:center">
+          <input type="checkbox" id="vodafoneConfirm">
+          تم التحويل
+        </label>
+      </div>
+
+      <!-- Hidden input for order items -->
+      <input type="hidden" name="items" id="hiddenItems">
+      <input type="hidden" name="total" id="hiddenTotal">
+      <input type="hidden" name="paymentImageUrl" id="paymentImageUrl">
+
+      <button class="btn">تأكيد الأوردر</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+  </section>
+
+  <footer>
+    <h3>تواصل معنا</h3>
+    <p>القاهرة - مصر</p>
+    <p>الهاتف : 01015567702</p>
+    <iframe src="https://maps.google.com/maps?q=cairo&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
